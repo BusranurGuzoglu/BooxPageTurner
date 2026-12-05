@@ -1,105 +1,105 @@
-﻿# Boox Page Turner
+# Boox Page Turner
 
-Android telefonunuzu, **Onyx Boox Go Color 7 (2. Nesil)** gibi e-kitap okuyucular iÃ§in kablosuz bir sayfa Ã§evirici kumandaya dÃ¶nÃ¼ÅŸtÃ¼ren Android uygulamasÄ±.
+Android telefonunuzu, **Onyx Boox Go Color 7 (2. Nesil)** gibi e-kitap okuyucular için kablosuz bir sayfa çevirici kumandaya dönüştüren Android uygulaması.
 
-Uygulama, telefona kurulur ve telefonu Bluetooth Ã¼zerinden standart bir **HID klavye / medya kumandasÄ±** gibi tanÄ±tÄ±r. BÃ¶ylece e-kitap okuyucu tarafÄ±na hiÃ§bir ek uygulama, APK veya servis kurulmadan sayfa deÄŸiÅŸtirme ihtiyacÄ± karÅŸÄ±lanÄ±r.
+Uygulama, telefona kurulur ve telefonu Bluetooth üzerinden standart bir **HID klavye / medya kumandası** gibi tanıtır. Böylece e-kitap okuyucu tarafına hiçbir ek uygulama, APK veya servis kurulmadan sayfa değiştirme ihtiyacı karşılanır.
 
-## Ã‡Ä±kÄ±ÅŸ NoktasÄ± ve TasarÄ±m
+## Çıkış Noktası ve Tasarım
 
-Bu proje tamamen kendi **e-kitap okuyucu sayfa deÄŸiÅŸtirme ihtiyacÄ±mÄ±** karÅŸÄ±lamak iÃ§in tasarlandÄ±.
+Bu proje tamamen kendi **e-kitap okuyucu sayfa değiştirme ihtiyacımı** karşılamak için tasarlandı.
 
-Okuma sÄ±rasÄ±nda telefonu elime alÄ±p ekranÄ±na bakmadan, tek elle ve gÃ¶zÃ¼mÃ¼ kitaptan ayÄ±rmadan sayfa Ã§evirmek istiyordum. Bunu yaparken:
+Okuma sırasında telefonu elime alıp ekranına bakmadan, tek elle ve gözümü kitaptan ayırmadan sayfa çevirmek istiyordum. Bunu yaparken:
 
-- E-kitap okuyucuya (Onyx Boox Go Color 7 2. Nesil) **hiÃ§bir ekstra uygulama kurmamak**,
+- E-kitap okuyucuya (Onyx Boox Go Color 7 2. Nesil) **hiçbir ekstra uygulama kurmamak**,
 - Mevcut Android telefonumu **Bluetooth HID (sanal klavye)** profiliyle bir kumanda gibi kullanmak,
-- KaranlÄ±kta gÃ¶zÃ¼ yormayan, tek elle kullanÄ±labilen sade bir arayÃ¼z sunmak
+- Karanlıkta gözü yormayan, tek elle kullanılabilen sade bir arayüz sunmak
 
 hedeflendi.
 
-## GeliÅŸtirme SÃ¼reci
+## Geliştirme Süreci
 
-Bu uygulamanÄ±n fikri ve kullanÄ±m senaryosu tarafÄ±mdan belirlendi; mimari kurgusu ve kodlama sÃ¼reci **yapay zeka destekli bir kodlama asistanÄ± (AI / OpenCode)** yardÄ±mÄ±yla geliÅŸtirildi.
+Bu uygulamanın fikri ve kullanım senaryosu tarafımdan belirlendi; mimari kurgusu ve kodlama süreci **yapay zeka destekli bir kodlama asistanı (AI / OpenCode)** yardımıyla geliştirildi.
 
-GeliÅŸtirme sÄ±rasÄ±nda Ã¶zellikle ÅŸu noktalar birlikte ele alÄ±ndÄ±:
+Geliştirme sırasında özellikle şu noktalar birlikte ele alındı:
 
-- Android `BluetoothHidDevice` API'sinin cihazlar arasÄ± davranÄ±ÅŸÄ±,
-- FarklÄ± Ã¼reticilerin Bluetooth/HID yÄ±ÄŸÄ±nÄ± farklarÄ±,
-- Android 10 ve Android 12+ izin modeli uyumluluÄŸu,
-- Tek elde "gÃ¶zsÃ¼z" kullanÄ±m iÃ§in ergonomik arayÃ¼z tasarÄ±mÄ±.
+- Android `BluetoothHidDevice` API'sinin cihazlar arası davranışı,
+- Farklı üreticilerin Bluetooth/HID yığını farkları,
+- Android 10 ve Android 12+ izin modeli uyumluluğu,
+- Tek elde "gözsüz" kullanım için ergonomik arayüz tasarımı.
 
-## Ã–zellikler
+## Özellikler
 
-- **Bluetooth HID kumanda:** Telefonu, eÅŸleÅŸtirilmiÅŸ cihaza kablosuz klavye/medya kumandasÄ± olarak tanÄ±tÄ±r.
-- **Ã‡ift raporlu HID descriptor:** Tek bir HID uygulamasÄ± iÃ§inde iki rapor tipi sunar:
-  - **Klavye (Report ID 1):** Ok tuÅŸlarÄ± ve Page Up / Page Down
-  - **Consumer Control (Report ID 2):** Ses aÃ§ma / kÄ±sma medya tuÅŸlarÄ±
-- **3 tuÅŸ modu:** FarklÄ± okuyucu/uygulama davranÄ±ÅŸlarÄ±na uyum iÃ§in mod seÃ§imi:
-  - **Ok TuÅŸlarÄ±:** SaÄŸ / Sol ok
-  - **Page TuÅŸlarÄ±:** Page Down / Page Up
-  - **Ses TuÅŸlarÄ±:** Volume Down / Volume Up
-- **BÃ¼yÃ¼k dokunma alanlarÄ±:** Ekran iki bÃ¶lgeye ayrÄ±lÄ±r:
-  - Ãœst/Sol **%35**: **GERÄ°**
-  - Alt/SaÄŸ **%65**: **Ä°LERÄ°**
-  - Dikey ekranda Ã¼st/alt, yatay ekranda sol/saÄŸ yerleÅŸim
-- **Fiziksel ses tuÅŸu desteÄŸi:** Uygulama aÃ§Ä±kken
-  - **Ses KÄ±sma** = Ä°LERÄ°
-  - **Ses AÃ§ma** = GERÄ°
-- **Haptik geri bildirim:** Her sayfa Ã§evirme eyleminde kÄ±sa titreÅŸim.
-- **EkranÄ± aÃ§Ä±k tutma:** Okuma sÄ±rasÄ±nda telefon ekranÄ± kapanmaz (`FLAG_KEEP_SCREEN_ON`).
-- **AMOLED koyu tema:** KaranlÄ±k ortamda gÃ¶zÃ¼ yormayan siyah aÄŸÄ±rlÄ±klÄ± arayÃ¼z.
-- **Durum gÃ¶stergesi:** Bluetooth/HID/baÄŸlantÄ± durumu ve kullanÄ±cÄ±ya yÃ¶nlendirici kÄ±sa mesajlar.
-- **GÃ¼venli hata yÃ¶netimi:** Bluetooth kapalÄ±ysa, izin yoksa veya cihaz HID profilini desteklemiyorsa uygulama Ã§Ã¶kmez; anlaÅŸÄ±lÄ±r durum mesajÄ± gÃ¶sterir.
+- **Bluetooth HID kumanda:** Telefonu, eşleştirilmiş cihaza kablosuz klavye/medya kumandası olarak tanıtır.
+- **Çift raporlu HID descriptor:** Tek bir HID uygulaması içinde iki rapor tipi sunar:
+  - **Klavye (Report ID 1):** Ok tuşları ve Page Up / Page Down
+  - **Consumer Control (Report ID 2):** Ses açma / kısma medya tuşları
+- **3 tuş modu:** Farklı okuyucu/uygulama davranışlarına uyum için mod seçimi:
+  - **Ok Tuşları:** Sağ / Sol ok
+  - **Page Tuşları:** Page Down / Page Up
+  - **Ses Tuşları:** Volume Down / Volume Up
+- **Büyük dokunma alanları:** Ekran iki bölgeye ayrılır:
+  - Üst/Sol **%35**: **GERİ**
+  - Alt/Sağ **%65**: **İLERİ**
+  - Dikey ekranda üst/alt, yatay ekranda sol/sağ yerleşim
+- **Fiziksel ses tuşu desteği:** Uygulama açıkken
+  - **Ses Kısma** = İLERİ
+  - **Ses Açma** = GERİ
+- **Haptik geri bildirim:** Her sayfa çevirme eyleminde kısa titreşim.
+- **Ekranı açık tutma:** Okuma sırasında telefon ekranı kapanmaz (`FLAG_KEEP_SCREEN_ON`).
+- **AMOLED koyu tema:** Karanlık ortamda gözü yormayan siyah ağırlıklı arayüz.
+- **Durum göstergesi:** Bluetooth/HID/bağlantı durumu ve kullanıcıya yönlendirici kısa mesajlar.
+- **Güvenli hata yönetimi:** Bluetooth kapalıysa, izin yoksa veya cihaz HID profilini desteklemiyorsa uygulama çökmez; anlaşılır durum mesajı gösterir.
 
 ## Teknik Detaylar
 
-| BaÅŸlÄ±k | DeÄŸer |
+| Başlık | Değer |
 |---|---|
 | Dil | Kotlin |
 | Minimum Android | Android 9+ / API 28 (`minSdk 28`) |
 | Hedef SDK | API 37 (`targetSdk 37`) |
 | Derleme SDK | API 37 |
 | Bluetooth profili | `BluetoothProfile.HID_DEVICE` / `BluetoothHidDevice` |
-| HID raporlarÄ± | Keyboard (ID 1) + Consumer Control (ID 2) |
-| BaÄŸÄ±mlÄ±lÄ±klar | AndroidX + Material (Google Play Services baÄŸÄ±mlÄ±lÄ±ÄŸÄ± yok) |
+| HID raporları | Keyboard (ID 1) + Consumer Control (ID 2) |
+| Bağımlılıklar | AndroidX + Material (Google Play Services bağımlılığı yok) |
 
 ### Mimari
 
-- `MainActivity.kt` â€” Ä°zin akÄ±ÅŸÄ±, keÅŸfedilebilirlik, baÄŸlantÄ± durumu, dokunma alanlarÄ±, fiziksel ses tuÅŸlarÄ±, haptik geri bildirim.
-- `BluetoothHidController.kt` â€” HID proxy yÃ¶netimi, SDP/rapor tanÄ±mlayÄ±cÄ±sÄ±, kayÄ±t, baÄŸlantÄ± durumu, tuÅŸ gÃ¶nderimi (key down/up).
-- `PageTurnMode.kt` â€” Ok / Page / Ses modlarÄ± iÃ§in HID kullanÄ±m kodlarÄ±.
-- `BooxPageTurnerApp.kt` â€” Controller'Ä±n uygulama yaÅŸam dÃ¶ngÃ¼sÃ¼nde tutulmasÄ± (ekran dÃ¶ndÃ¼rmede baÄŸlantÄ±nÄ±n kopmamasÄ± iÃ§in).
+- `MainActivity.kt` — İzin akışı, keşfedilebilirlik, bağlantı durumu, dokunma alanları, fiziksel ses tuşları, haptik geri bildirim.
+- `BluetoothHidController.kt` — HID proxy yönetimi, SDP/rapor tanımlayıcısı, kayıt, bağlantı durumu, tuş gönderimi (key down/up).
+- `PageTurnMode.kt` — Ok / Page / Ses modları için HID kullanım kodları.
+- `BooxPageTurnerApp.kt` — Controller'ın uygulama yaşam döngüsünde tutulması (ekran döndürmede bağlantının kopmaması için).
 
-### Ä°zinler
+### İzinler
 
-Uygulama yalnÄ±zca gerekli izinleri ister:
+Uygulama yalnızca gerekli izinleri ister:
 
 - Android 12+ (`API 31+`): `BLUETOOTH_CONNECT`, `BLUETOOTH_ADVERTISE`, `BLUETOOTH_SCAN`
-- Android 10 ve altÄ± (`API 30-`): `BLUETOOTH`, `BLUETOOTH_ADMIN`
-- `VIBRATE`: dokunsal geri bildirim iÃ§in
+- Android 10 ve altı (`API 30-`): `BLUETOOTH`, `BLUETOOTH_ADMIN`
+- `VIBRATE`: dokunsal geri bildirim için
 
-> Not: Uygulamada Google Play Services baÄŸÄ±mlÄ±lÄ±ÄŸÄ± yoktur; saf Android/AOSP Bluetooth API'leri kullanÄ±lÄ±r.
+> Not: Uygulamada Google Play Services bağımlılığı yoktur; saf Android/AOSP Bluetooth API'leri kullanılır.
 
 ## Test Edilen Cihazlar
 
 ### Hedef e-kitap okuyucu
-- **Onyx Boox Go Color 7 (2. Nesil)** â€” sorunsuz Ã§alÄ±ÅŸtÄ±.
+- **Onyx Boox Go Color 7 (2. Nesil)** — sorunsuz çalıştı.
 
 ### Kumanda olarak test edilen Android telefonlar
 
-| Cihaz | Android / ArayÃ¼z | SonuÃ§ |
+| Cihaz | Android / Arayüz | Sonuç |
 |---|---|---|
-| Samsung Galaxy S24+ | Android 14+ (One UI) | âœ… Sorunsuz Ã§alÄ±ÅŸtÄ± |
-| Xiaomi Redmi Note 11 Pro | Android / MIUI | âœ… Sorunsuz Ã§alÄ±ÅŸtÄ± |
-| Huawei P40 Lite | Android 10 (EMUI, GMS yok) | âš ï¸ HID profili sistem seviyesinde kÄ±sÄ±tlandÄ±ÄŸÄ± iÃ§in desteklenmedi |
+| Samsung Galaxy S24+ | Android 14+ (One UI) | ✅ Sorunsuz çalıştı |
+| Xiaomi Redmi Note 11 Pro | Android / MIUI | ✅ Sorunsuz çalıştı |
+| Huawei P40 Lite | Android 10 (EMUI, GMS yok) | ⚠️ HID profili sistem seviyesinde kısıtlandığı için desteklenmedi |
 
-Huawei P40 Lite Ã¼zerinde Bluetooth HID profili EMUI/ROM seviyesinde kÄ±sÄ±tlanabildiÄŸi iÃ§in bu durum uygulama kaynaklÄ± bir Ã§Ã¶kme deÄŸildir; uygulama bu senaryoyu tespit edip kullanÄ±cÄ±ya anlaÅŸÄ±lÄ±r bir durum mesajÄ± gÃ¶sterir.
+Huawei P40 Lite üzerinde Bluetooth HID profili EMUI/ROM seviyesinde kısıtlanabildiği için bu durum uygulama kaynaklı bir çökme değildir; uygulama bu senaryoyu tespit edip kullanıcıya anlaşılır bir durum mesajı gösterir.
 
 ## Kurulum
 
-### Ã–nkoÅŸul
+### Önkoşul
 
-- Android Studio (gÃ¼ncel sÃ¼rÃ¼m)
-- Android SDK 36
+- Android Studio (güncel sürüm)
+- Android SDK 37
 - JDK 17+ (Android Studio JBR ile uyumlu)
 
 ### Kaynaktan derleme
@@ -122,47 +122,47 @@ macOS / Linux:
 ./gradlew :app:assembleDebug
 ```
 
-OluÅŸan APK:
+Oluşan APK:
 
 ```text
 app/build/outputs/apk/debug/app-debug.apk
 ```
 
-> Not: `local.properties` dosyasÄ± makineye Ã¶zeldir ve repoya dahil edilmez.
+> Not: `local.properties` dosyası makineye özeldir ve repoya dahil edilmez.
 
-## KullanÄ±m
+## Kullanım
 
-1. UygulamayÄ± Android telefona kurun ve aÃ§Ä±n.
-2. **BaÄŸla** butonuna dokunun; gerekirse Bluetooth izinlerini verin.
-3. Telefon keÅŸfedilebilir moda geÃ§er.
-4. Onyx Boox cihazÄ±nda **Ayarlar > Bluetooth** bÃ¶lÃ¼mÃ¼nden telefonu eÅŸleÅŸtirin.
-5. EÅŸleÅŸme tamamlandÄ±ÄŸÄ±nda uygulama "BaÄŸlÄ±" durumuna geÃ§er.
-6. Ä°htiyacÄ±nÄ±za gÃ¶re modu seÃ§in:
-   - **Ok TuÅŸlarÄ±** (Ã§oÄŸu okuyucu iÃ§in iyi baÅŸlangÄ±Ã§)
-   - **Page TuÅŸlarÄ±**
-   - **Ses TuÅŸlarÄ±**
-7. Sayfa Ã§evirmek iÃ§in:
-   - Ekrandaki bÃ¼yÃ¼k **Ä°LERÄ° / GERÄ°** alanlarÄ±na dokunun, veya
-   - Telefonun fiziksel **Ses KÄ±sma / Ses AÃ§ma** tuÅŸlarÄ±nÄ± kullanÄ±n.
+1. Uygulamayı Android telefona kurun ve açın.
+2. **Bağla** butonuna dokunun; gerekirse Bluetooth izinlerini verin.
+3. Telefon keşfedilebilir moda geçer.
+4. Onyx Boox cihazında **Ayarlar > Bluetooth** bölümünden telefonu eşleştirin.
+5. Eşleşme tamamlandığında uygulama "Bağlı" durumuna geçer.
+6. İhtiyacınıza göre modu seçin:
+   - **Ok Tuşları** (çoğu okuyucu için iyi başlangıç)
+   - **Page Tuşları**
+   - **Ses Tuşları**
+7. Sayfa çevirmek için:
+   - Ekrandaki büyük **İLERİ / GERİ** alanlarına dokunun, veya
+   - Telefonun fiziksel **Ses Kısma / Ses Açma** tuşlarını kullanın.
 
-### Ä°puÃ§larÄ±
+### İpuçları
 
-- Hangi modun Ã§alÄ±ÅŸtÄ±ÄŸÄ±, kullanÄ±lan okuma uygulamasÄ±na gÃ¶re deÄŸiÅŸebilir. Ã–nce **Ok TuÅŸlarÄ±** modunu deneyin.
-- BaÄŸlantÄ±/HID kaydÄ± takÄ±lÄ±rsa Ã¼stteki ana butona **uzun basarak** HID kaydÄ±nÄ± sÄ±fÄ±rlayÄ±p tekrar baÄŸlanÄ±n.
-- Uygulama arka planda sistem tarafÄ±ndan kapatÄ±lÄ±rsa Bluetooth HID baÄŸlantÄ±sÄ± dÃ¼ÅŸebilir; okumadan Ã¶nce uygulamayÄ± aÃ§Ä±k tutun.
+- Hangi modun çalıştığı, kullanılan okuma uygulamasına göre değişebilir. Önce **Ok Tuşları** modunu deneyin.
+- Bağlantı/HID kaydı takılırsa üstteki ana butona **uzun basarak** HID kaydını sıfırlayıp tekrar bağlanın.
+- Uygulama arka planda sistem tarafından kapatılırsa Bluetooth HID bağlantısı düşebilir; okumadan önce uygulamayı açık tutun.
 
-## Bilinen SÄ±nÄ±rlamalar
+## Bilinen Sınırlamalar
 
-- Bluetooth HID **device** rolÃ¼ tÃ¼m Android cihazlarda/ROM'larda desteklenmeyebilir (Ã¶zellikle bazÄ± EMUI sÃ¼rÃ¼mleri).
-- E-kitap okuyucu tarafÄ±ndaki uygulamalar farklÄ± tuÅŸ kodlarÄ±nÄ± bekleyebilir; bu yÃ¼zden Ã¼Ã§ mod sunulur.
-- Uygulama bir "evrensel uzaktan kumanda" deÄŸil, Ã¶zellikle e-okuyucu sayfa Ã§evirme senaryosu iÃ§in tasarlanmÄ±ÅŸtÄ±r.
+- Bluetooth HID **device** rolü tüm Android cihazlarda/ROM'larda desteklenmeyebilir (özellikle bazı EMUI sürümleri).
+- E-kitap okuyucu tarafındaki uygulamalar farklı tuş kodlarını bekleyebilir; bu yüzden üç mod sunulur.
+- Uygulama bir "evrensel uzaktan kumanda" değil, özellikle e-okuyucu sayfa çevirme senaryosu için tasarlanmıştır.
 
 ## Gizlilik
 
-- Uygulama kiÅŸisel veri toplamaz.
-- Uygulama internet eriÅŸimi gerektirmez.
-- BaÄŸlantÄ± yalnÄ±zca yerel Bluetooth eÅŸleÅŸtirmesi Ã¼zerinden kurulur.
+- Uygulama kişisel veri toplamaz.
+- Uygulama internet erişimi gerektirmez.
+- Bağlantı yalnızca yerel Bluetooth eşleştirmesi üzerinden kurulur.
 
 ## Lisans
 
-Bu depo kiÅŸisel bir ihtiyaÃ§tan doÄŸan bir proje olarak paylaÅŸÄ±lmÄ±ÅŸtÄ±r. Lisans eklemek isterseniz `LICENSE` dosyasÄ± ekleyebilirsiniz.
+Bu depo kişisel bir ihtiyaçtan doğan bir proje olarak paylaşılmıştır. Lisans eklemek isterseniz `LICENSE` dosyası ekleyebilirsiniz.
