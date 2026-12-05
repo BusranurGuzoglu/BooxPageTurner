@@ -1,0 +1,53 @@
+<resources>
+    <string name="app_name">Boox Sayfa Çevirici</string>
+
+    <string name="mode_arrows">Ok Tuşları</string>
+    <string name="mode_page">Page Tuşları</string>
+    <string name="mode_media">Ses Tuşları</string>
+
+    <string name="action_connect">Bağla</string>
+    <string name="action_preparing">Hazırlanıyor…</string>
+    <string name="action_discoverable">Keşfedilebilir Yap</string>
+    <string name="action_retry">Tekrar Dene</string>
+    <string name="action_enable_bt">Bluetooth\'u Aç</string>
+    <string name="action_open_settings">Ayarlar</string>
+    <string name="action_ok">Tamam</string>
+
+    <string name="status_idle">Hazır değil</string>
+    <string name="status_bt_off">Bluetooth kapalı</string>
+    <string name="status_unavailable">Bluetooth kullanılamıyor</string>
+    <string name="status_profile_unsupported">HID profili desteklenmiyor</string>
+    <string name="status_registering">Hazırlanıyor…</string>
+    <string name="status_ready">Eşleşmeye hazır</string>
+    <string name="status_connected">Bağlı: %1$s</string>
+    <string name="status_error">Bluetooth hatası</string>
+    <string name="status_unknown_device">Boox</string>
+
+    <string name="hint_idle">Başlamak için Bağla\'ya dokun</string>
+    <string name="hint_bt_off">Bluetooth\'u açıp tekrar dene</string>
+    <string name="hint_unavailable">Bu cihazda Bluetooth adaptörü bulunamadı</string>
+    <string name="hint_profile_unsupported">Telefon klavye olarak görünemiyor; EMUI bu profili kısıtlamış olabilir</string>
+    <string name="hint_registering">Bluetooth HID profili açılıyor</string>
+    <string name="hint_ready">Boox: Ayarlar &gt; Bluetooth &gt; telefonu seç</string>
+    <string name="hint_connected">Dokunmatik alanlar ve ses tuşları Boox\'a gönderiliyor</string>
+    <string name="hint_error">Butona uzun basıp kaydı sıfırla, sonra tekrar dene</string>
+    <string name="hint_not_connected">Bağlantı yok — önce eşleştir</string>
+    <string name="hint_discoverable">Telefon 5 dakika görünür. Boox\'tan eşleştir</string>
+    <string name="hint_discoverable_failed">Görünür yapma reddedildi veya başarısız oldu</string>
+    <string name="hint_bluetooth_required">Bağlanmak için Bluetooth gerekli</string>
+    <string name="hint_permissions_needed">Başlamak için Bağla\'ya dokunup Bluetooth izinlerini ver</string>
+
+    <string name="zone_back">GERİ</string>
+    <string name="zone_forward">İLERİ</string>
+    <string name="zone_back_hint">Ses Açma</string>
+    <string name="zone_forward_hint">Ses Kısma</string>
+    <string name="zone_back_cd">Geri sayfa çevir</string>
+    <string name="zone_forward_cd">İleri sayfa çevir</string>
+
+    <string name="toast_registration_reset">HID kaydı sıfırlandı</string>
+
+    <string name="dialog_permission_title">Bluetooth izni gerekli</string>
+    <string name="dialog_permission_message">Kumandanın çalışması için yakındaki cihazlarla bağlantı izinleri verilmeli. Ayarlar\'dan izinleri açabilirsin.</string>
+    <string name="dialog_unsupported_title">HID profili desteklenmiyor</string>
+    <string name="dialog_unsupported_message">Bu telefon Bluetooth HID (sanal klavye) profilini başlatamadı. Bazı EMUI sürümleri bu profili kısıtlar. Farklı bir Android telefonda deneyebilirsin.</string>
+</resources>
